@@ -40,6 +40,8 @@ This project is released under the [LICENSE](LICENSE).
 
 ## Quickstart
 
+> **Hosted instance:** No public deployment exists yet (status: **not hosted / self-host only**). Run the service locally using the steps below, via [Docker](#docker), or deploy your own instance using [`render.yaml`](render.yaml).
+
 ```bash
 # 1. Clone the repository
 git clone https://github.com/StellarCommons/stellar-fee-tracker.git
