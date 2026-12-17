@@ -32,7 +32,7 @@ clap = { workspace = true }
 tokio = { workspace = true, features = ["macros", "rt", "time"] }
 proptest = { workspace = true }
 wiremock = { workspace = true }
-criterion = "0.5"
+criterion = "0.8"
 
 [[bench]]
 name = "analytics_pipeline"
