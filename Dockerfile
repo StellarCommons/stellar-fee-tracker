@@ -1,6 +1,6 @@
 # Multi-stage build
 # Pinned to bookworm so the builder's glibc/OpenSSL match the runtime stage.
-FROM rust:1.99.1-slim-bookworm AS builder
+FROM rust:1.100.1-slim-bookworm AS builder
 # native-tls (sqlx, reqwest) needs OpenSSL headers and pkg-config
 RUN apt-get update && apt-get install -y pkg-config libssl-dev && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
