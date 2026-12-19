@@ -2,7 +2,14 @@
 
 import { useState, useCallback } from 'react'
 import { api } from '@/lib/api'
-import type { RecommendResponse, Urgency } from '@/lib/types'
+import type { ApiUrgency, RecommendResponse, Urgency } from '@/lib/types'
+
+const API_URGENCY: Record<Urgency, ApiUrgency> = {
+  low: 'Low',
+  medium: 'Medium',
+  high: 'High',
+  urgent: 'Urgent',
+}
 
 interface UseRecommendationReturn {
   recommend: (targetLedgers?: number, urgency?: Urgency, maxFee?: string, confidence?: number) => Promise<void>
@@ -24,7 +31,7 @@ export function useRecommendation(): UseRecommendationReturn {
       try {
         const res = await api.recommend({
           target_ledgers: targetLedgers,
-          urgency,
+          urgency: urgency ? API_URGENCY[urgency] : undefined,
           max_fee: maxFee,
           confidence: confidence !== undefined ? confidence / 100 : undefined,
         })

@@ -26,19 +26,19 @@ describe("useRecommendation", () => {
     vi.clearAllMocks();
   });
 
-  it("exposes the recommendation and converts confidence to a fraction", async () => {
+  it("maps urgency to backend casing and converts confidence to a fraction", async () => {
     recommendMock.mockResolvedValue(RESPONSE);
 
     const { result } = renderHook(() => useRecommendation());
     expect(result.current.loading).toBe(false);
 
     await act(async () => {
-      await result.current.recommend(5, "high", undefined, 95);
+      await result.current.recommend(5, "medium", undefined, 95);
     });
 
     expect(recommendMock).toHaveBeenCalledWith({
       target_ledgers: 5,
-      urgency: "high",
+      urgency: "Medium",
       max_fee: undefined,
       confidence: 0.95,
     });
