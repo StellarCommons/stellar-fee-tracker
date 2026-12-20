@@ -1,5 +1,23 @@
 import { describe, expect, it } from "vitest";
-import { formatStroops, pctArrow, pctColor } from "./utils";
+import { formatNumber, formatStroops, formatTime, pctArrow, pctColor } from "./utils";
+
+describe("formatNumber", () => {
+  it("uses the shared locale", () => {
+    expect(formatNumber(1_234_567.89)).toBe("1,234,567.89");
+  });
+});
+
+describe("formatTime", () => {
+  it("uses the shared locale with the supplied time options", () => {
+    expect(
+      formatTime(new Date("2024-01-01T13:05:06Z"), {
+        hour: "2-digit",
+        minute: "2-digit",
+        timeZone: "UTC",
+      }),
+    ).toBe("01:05 PM");
+  });
+});
 
 describe("formatStroops", () => {
   it("keeps small values in stroops", () => {

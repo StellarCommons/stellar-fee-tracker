@@ -9,12 +9,23 @@ export function cn(...inputs: ClassValue[]) {
 // hydrated markup will not match the server-rendered text.
 const LOCALE = 'en-US'
 
+export function formatNumber(value: number): string {
+  return value.toLocaleString(LOCALE)
+}
+
+export function formatTime(
+  date: Date,
+  options: Intl.DateTimeFormatOptions,
+): string {
+  return date.toLocaleTimeString(LOCALE, options)
+}
+
 export function formatStroops(stroops: number | string): string {
   const n = typeof stroops === 'string' ? parseFloat(stroops) : stroops
   // A non-numeric string parses to NaN; render an em dash rather than 'NaN str'.
   if (!Number.isFinite(n)) return '—'
   if (n >= 10_000_000) return `${(n / 10_000_000).toFixed(2)} XLM`
-  if (n >= 1_000) return `${n.toLocaleString(LOCALE)} str`
+  if (n >= 1_000) return `${formatNumber(n)} str`
   return `${n} str`
 }
 

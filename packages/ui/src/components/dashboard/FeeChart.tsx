@@ -11,7 +11,7 @@ import {
   ReferenceLine,
 } from "recharts";
 import type { FeeHistoryResponse, FeeDataPoint } from "@/lib/types";
-import { cn, formatStroops } from "@/lib/utils";
+import { cn, formatNumber, formatStroops, formatTime } from "@/lib/utils";
 
 interface Props {
   history: FeeHistoryResponse | null;
@@ -23,18 +23,6 @@ interface Props {
 }
 
 const WINDOWS: ("1h" | "6h" | "24h")[] = ["1h", "6h", "24h"];
-
-function formatTime(iso: string, win: string): string {
-  const d = new Date(iso);
-  if (win === "24h") {
-    return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-  }
-  return d.toLocaleTimeString([], {
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit",
-  });
-}
 
 interface CustomTooltipProps {
   active?: boolean;
@@ -78,7 +66,12 @@ export function FeeChart({
       ? [...sampled, lastPoint]
       : sampled;
   const chartData = visiblePoints.map((p: FeeDataPoint) => ({
-    time: formatTime(p.timestamp, window),
+    time: formatTime(
+      new Date(p.timestamp),
+      window === "24h"
+        ? { hour: "2-digit", minute: "2-digit" }
+        : { hour: "2-digit", minute: "2-digit", second: "2-digit" },
+    ),
     // Formatted times repeat across a 24h window, so the tooltip label uses the
     // full ISO timestamp the point actually came from.
     iso: p.timestamp,
@@ -94,7 +87,7 @@ export function FeeChart({
   // as a single image whose label carries the numbers a screen reader would
   // otherwise have to guess. The toggle buttons stay outside this wrapper.
   const chartLabel = history
-    ? `Fee history for the last ${window}: ${count.toLocaleString()} transactions, average ${formatStroops(avg)}, 95th percentile ${formatStroops(p95)}.`
+    ? `Fee history for the last ${window}: ${formatNumber(count)} transactions, average ${formatStroops(avg)}, 95th percentile ${formatStroops(p95)}.`
     : "No fee history available.";
 
   return (
@@ -107,7 +100,7 @@ export function FeeChart({
           </div>
           {count > 0 && (
             <div className="text-xs text-text-secondary font-mono mt-1">
-              {count.toLocaleString()} transactions
+              {formatNumber(count)} transactions
               <span className="text-text-muted"> · avg </span>
               <span className="text-accent-cyan">{formatStroops(avg)}</span>
               <span className="text-text-muted"> · p95 </span>
@@ -180,7 +173,7 @@ export function FeeChart({
                 }}
                 tickLine={false}
                 axisLine={false}
-                tickFormatter={(v) => `${v.toLocaleString()}`}
+                tickFormatter={formatNumber}
                 width={70}
               />
               <Tooltip content={<CustomTooltip />} />
