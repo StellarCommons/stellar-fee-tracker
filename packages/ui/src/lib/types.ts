@@ -115,10 +115,11 @@ export interface RecommendResponse {
 }
 
 export type Urgency = "low" | "medium" | "high" | "urgent"
+export type ApiUrgency = Capitalize<Urgency>
 
 export interface RecommendRequest {
   target_ledgers?: number
-  urgency?: Urgency
+  urgency?: ApiUrgency
   max_fee?: string
   /** Desired confidence level as a fraction (e.g. 0.90 for 90%) */
   confidence?: number
