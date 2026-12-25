@@ -29,8 +29,8 @@ jobs:
       run:
         working-directory: packages/devkit
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions-rust-lang/setup-rust-toolchain@v1
+      - uses: actions/checkout@v7
+      - uses: actions-rust-lang/setup-rust-toolchain@v2
         with:
           # Reads channel + components from rust-toolchain.toml, the single source of truth (#1454).
           cache: false
@@ -57,7 +57,7 @@ jobs:
           echo "\`\`\`" >> $GITHUB_STEP_SUMMARY
       - name: Upload benchmark output
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: devkit-benchmark-output
           path: packages/devkit/benchmark-output.txt
